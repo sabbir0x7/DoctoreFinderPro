@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Sign Up — Doctor Finder Pro</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+  <!-- BACKGROUND DECORATIONS -->
+  <div class="glow-bg">
+    <div class="glow-sphere sphere-1"></div>
+    <div class="glow-sphere sphere-2"></div>
+  </div>
+
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <a href="index.html" class="logo-link">
+          <div class="logo-icon">D+</div>
+          <span>DOCTOR FINDER PRO</span>
+        </a>
+        <h2 id="auth-title">Welcome Back</h2>
+        <p id="auth-subtitle">Login to connect with verified medical specialists in Bangladesh.</p>
+      </div>
+
+      <!-- ERROR / SUCCESS ALERTS -->
+      <div class="alert alert-danger" id="alert-error" style="display: none;">
+        <i class="fa-solid fa-circle-exclamation"></i> <span id="error-message">Error message here</span>
+      </div>
+      <div class="alert alert-success" id="alert-success" style="display: none;">
+        <i class="fa-solid fa-circle-check"></i> <span id="success-message">Success! Redirecting...</span>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-email"><i class="fa-regular fa-envelope"></i> Email Address</label>
+          <input type="email" id="login-email" required placeholder="name@example.com">
+        </div>
+        
+        <div class="form-group">
+          <label for="login-password"><i class="fa-solid fa-lock"></i> Password</label>
+          <input type="password" id="login-password" required placeholder="••••••••">
+        </div>
+
+        <button type="submit" class="btn-auth">
+          <span>Log In</span> <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+
+      <!-- REGISTER FORM (Hidden by default) -->
+      <form id="register-form" style="display: none;">
+        <div class="form-group">
+          <label for="register-name"><i class="fa-regular fa-user"></i> Full Name</label>
+          <input type="text" id="register-name" placeholder="Mrittika">
+        </div>
+
+        <div class="form-group">
+          <label for="register-email"><i class="fa-regular fa-envelope"></i> Email Address</label>
+          <input type="email" id="register-email" placeholder="name@example.com">
+        </div>
+        
+        <div class="form-group">
+          <label for="register-password"><i class="fa-solid fa-lock"></i> Password</label>
+          <input type="password" id="register-password" placeholder="Min. 6 characters">
+        </div>
+
+        <button type="submit" class="btn-auth">
+          <span>Create Account</span> <i class="fa-solid fa-user-plus"></i>
+        </button>
+      </form>
+
+      <!-- AUTH TOGGLE FOOTER -->
+      <div class="auth-footer">
+        <span id="toggle-text">Don't have an account?</span>
+        <button id="btn-toggle-auth">Sign Up</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById('login-form');
+    const registerForm = document.getElementById('register-form');
+    const authTitle = document.getElementById('auth-title');
+    const authSubtitle = document.getElementById('auth-subtitle');
+    const btnToggleAuth = document.getElementById('btn-toggle-auth');
+    const toggleText = document.getElementById('toggle-text');
+    
+    const alertError = document.getElementById('alert-error');
+    const alertSuccess = document.getElementById('alert-success');
+    const errorMessage = document.getElementById('error-message');
+    const successMessage = document.getElementById('success-message');
+
+    let isLogin = true;
+
+    function showAlert(type, msg) {
+      alertError.style.display = 'none';
+      alertSuccess.style.display = 'none';
+      
+      if (type === 'error') {
+        errorMessage.textContent = msg;
+        alertError.style.display = 'flex';
+      } else {
+        successMessage.textContent = msg;
+        alertSuccess.style.display = 'flex';
+      }
+    }
+
+    // Toggle Forms
+    btnToggleAuth.addEventListener('click', () => {
+      isLogin = !isLogin;
+      alertError.style.display = 'none';
+      alertSuccess.style.display = 'none';
+
+      if (isLogin) {
+        loginForm.style.display = 'block';
+        registerForm.style.display = 'none';
+        authTitle.textContent = 'Welcome Back';
+        authSubtitle.textContent = 'Login to connect with verified medical specialists in Bangladesh.';
+        toggleText.textContent = "Don't have an account?";
+        btnToggleAuth.textContent = 'Sign Up';
+      } else {
+        loginForm.style.display = 'none';
+        registerForm.style.display = 'block';
+        authTitle.textContent = 'Get Started';
+        authSubtitle.textContent = 'Create an account to browse, filter and consult with doctors.';
+        toggleText.textContent = 'Already have an account?';
+        btnToggleAuth.textContent = 'Log In';
+      }
+    });
+
+    // Handle Login Submit
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+
+      try {
+        const response = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await response.json();
+
+        if (response.ok) {
+          showAlert('success', 'Logged in successfully! Redirecting...');
+          setTimeout(() => {
+            window.location.href = 'index.html';
+          }, 1500);
+        } else {
+          showAlert('error', data.error || 'Login failed. Please try again.');
+        }
+      } catch (err) {
+        showAlert('error', 'Network error. Please try again.');
+      }
+    });
+
+    // Handle Register Submit
+    registerForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById('register-name').value;
+      const email = document.getElementById('register-email').value;
+      const password = document.getElementById('register-password').value;
+
+      if (!fullName || !email || !password) {
+        return showAlert('error', 'Please fill out all fields.');
+      }
+      if (password.length < 6) {
+        return showAlert('error', 'Password must be at least 6 characters.');
+      }
+
+      try {
+        const response = await fetch('/api/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password, fullName })
+        });
+        const data = await response.json();
+
+        if (response.ok) {
+          showAlert('success', 'Account created successfully! Redirecting...');
+          setTimeout(() => {
+            window.location.href = 'index.html';
+          }, 1500);
+        } else {
+          showAlert('error', data.error || 'Registration failed. Please try again.');
+        }
+      } catch (err) {
+        showAlert('error', 'Network error. Please try again.');
+      }
+    });
+  </script>
+</body>
+</html>

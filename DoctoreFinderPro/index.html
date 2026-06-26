@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Finder Pro — Find Your Specialist</title>
+  <meta name="description" content="Find qualified doctors by specialty, check availability, and book consultations across Bangladesh.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/auth.js"></script>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon" style="background: none; color: var(--primary); font-size: 28px; width: auto; height: auto;"><i class="fa-solid fa-heart-circle-plus"></i></div>
+      <span>DOCTOR FINDER PRO</span>
+    </a>
+
+    <ul class="navbar-links">
+      <li><a href="index.html" class="active">Find Doctor</a></li>
+      <li><a href="departments.html">Departments</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="navbar-icons">
+      <button class="nav-icon" title="Search" onclick="document.querySelector('.sidebar-btn[data-action=&quot;search-name&quot;]').click()">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+      <button class="nav-icon" title="Messages">
+        <i class="fa-solid fa-message"></i>
+      </button>
+      <button class="nav-icon" title="Account">
+        <i class="fa-solid fa-user"></i>
+      </button>
+      <button class="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-title">FIND & FILTER</div>
+
+      <button class="sidebar-btn" data-action="search-name">
+        <i class="fa-solid fa-user-doctor"></i>
+        <span>Find by Name</span>
+      </button>
+
+      <a href="departments.html" class="sidebar-btn" data-action="specialty">
+        <i class="fa-solid fa-stethoscope"></i>
+        <span>By Specialty</span>
+      </a>
+
+      <button class="sidebar-btn" data-action="location">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>By Location</span>
+      </button>
+
+      <button class="sidebar-btn" data-action="ratings">
+        <i class="fa-solid fa-star"></i>
+        <span>By Ratings</span>
+      </button>
+
+      <a href="departments.html#filter=free" class="sidebar-btn" data-action="availability">
+        <i class="fa-solid fa-calendar-check"></i>
+        <span>By Availability</span>
+      </a>
+
+      <div class="sidebar-support-card" style="margin-top: auto; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.03); display: flex; flex-direction: column; align-items: center; gap: 8px;">
+        <img src="images/support-agent.png" alt="Support Agent" style="width: 70px; height: 70px; object-fit: contain; border-radius: 50%; background: #E0F2FE;">
+        <div style="font-weight: 700; color: var(--text-dark); font-size: 13px;">Need Help?</div>
+        <div style="font-size: 11px; color: var(--text-muted); line-height: 1.4;">We're here to help you find the best care.</div>
+        <a href="contact.html" class="btn-primary" style="padding: 8px 16px; font-size: 12px; width: 100%; border-radius: 6px; text-decoration: none; text-align: center; box-sizing: border-box; display: inline-block;">Contact Support</a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- HERO BANNER -->
+      <section class="hero-banner">
+        <div class="hero-content">
+          <h1 class="hero-title">
+            FIND THE RIGHT
+            <span>DOCTOR. RIGHT NOW.</span>
+          </h1>
+          <p class="hero-text">Browse 20+ specializations, check real-time availability, and connect with verified specialists across Bangladesh — all in one place.</p>
+          <a href="departments.html" class="btn-primary">
+            <i class="fa-solid fa-magnifying-glass"></i> Find a Doctor Now
+          </a>
+        </div>
+        <div class="hero-image" style="overflow: hidden; border: 4px solid rgba(255, 255, 255, 0.4); box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+          <img src="images/hero-doctor.png" alt="Doctor" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+      </section>
+
+      <!-- SMART SYMPTOM FINDER -->
+      <section class="section">
+        <div class="about-card" style="margin-bottom: 24px; padding: 28px;">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--primary); font-size: 24px;"></i>
+            <div>
+              <h2 style="font-family: var(--font-heading); font-size: 18px; color: var(--text-dark); margin: 0;">Smart Symptom Finder (সিম্পটম দেখে ডাক্তার খুঁজুন)</h2>
+              <p style="color: var(--text-muted); font-size: 13px; margin: 2px 0 0 0;">Describe your symptoms/illness and location (যেমন: জ্বর, ঢাকা, headache, sylhet) to find specialists instantly via AI.</p>
+            </div>
+          </div>
+          <div style="margin-bottom: 15px; display: flex; align-items: center; border: 1px solid var(--border); border-radius: 50px; padding: 6px 6px 6px 16px; background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(8px);">
+            <i class="fa-solid fa-key" style="color: var(--text-muted); font-size: 13px;"></i>
+            <input type="password" id="ai-api-key" style="border: none; background: transparent; padding: 6px 12px; flex: 1; color: var(--text-dark); font-size: 13px; outline: none;" placeholder="Enter OpenRouter API Key (sk-or-v1-...)">
+            <button id="ai-api-confirm-btn" style="background: var(--bg-card); color: var(--primary); font-weight: 600; padding: 8px 16px; border-radius: 50px; border: 1px solid var(--primary); cursor: pointer; white-space: nowrap; font-size: 12px; transition: all 0.2s;"><i class="fa-solid fa-check"></i> Confirm API Key</button>
+          </div>
+          <div style="margin-bottom: 20px; display: flex; align-items: center; border: 1px solid var(--border); border-radius: 50px; padding: 6px 6px 6px 16px; background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(8px);">
+            <i class="fa-solid fa-pen-fancy" style="color: var(--text-muted); font-size: 13px;"></i>
+            <input type="text" id="symptom-input" style="border: none; background: transparent; padding: 6px 12px; flex: 1; color: var(--text-dark); font-size: 13px; outline: none;" placeholder="Type symptoms & location: e.g. headache in dhaka...">
+            <button id="ai-search-btn" style="background: var(--primary); color: #fff; font-weight: 600; padding: 8px 20px; border-radius: 50px; border: none; cursor: pointer; white-space: nowrap; font-size: 13px; display: flex; align-items: center; gap: 6px; transition: background 0.2s;"><i class="fa-solid fa-robot"></i> AI Search</button>
+          </div>
+          
+          <div id="symptom-results" style="display: none; border-top: 1px solid var(--border); padding-top: 20px; margin-top: 20px;">
+            <div id="recommended-depts" style="margin-bottom: 20px;">
+              <span style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">Recommended Department:</span>
+              <div id="dept-pills-container" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
+            </div>
+            <div>
+              <span style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Available Specialists:</span>
+              <div class="doctors-grid" id="symptom-doctors-grid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURED DOCTORS -->
+      <section class="section">
+        <div class="section-title">
+          Featured Doctors
+          <a href="departments.html" class="view-all">View All <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="featured-grid" id="featured-grid">
+          <div class="doctor-card">
+            <span class="availability-badge free">Free</span>
+            <div class="doctor-photo-row">
+              <div class="doctor-photo"><i class="fa-solid fa-user"></i></div>
+            </div>
+            <div class="doctor-name">Dr. Sarah Khan</div>
+            <div class="doctor-rating">★ 4.9 <span>(124 reviews)</span></div>
+            <div class="doctor-specialty">Cardiology</div>
+            <div class="doctor-location"><i class="fa-solid fa-location-dot"></i> Dhaka</div>
+          </div>
+
+          <div class="doctor-card">
+            <span class="availability-badge busy">Busy</span>
+            <div class="doctor-photo-row">
+              <div class="doctor-photo"><i class="fa-solid fa-user"></i></div>
+            </div>
+            <div class="doctor-name">Dr. Rafiqul Islam</div>
+            <div class="doctor-rating">★ 4.8 <span>(98 reviews)</span></div>
+            <div class="doctor-specialty">Neurology</div>
+            <div class="doctor-location"><i class="fa-solid fa-location-dot"></i> Chittagong</div>
+          </div>
+
+          <div class="doctor-card">
+            <span class="availability-badge free">Free</span>
+            <div class="doctor-photo-row">
+              <div class="doctor-photo"><i class="fa-solid fa-user"></i></div>
+            </div>
+            <div class="doctor-name">Dr. Farida Hossain</div>
+            <div class="doctor-rating">★ 4.7 <span>(87 reviews)</span></div>
+            <div class="doctor-specialty">Pediatrics</div>
+            <div class="doctor-location"><i class="fa-solid fa-location-dot"></i> Sylhet</div>
+          </div>
+
+          <div class="doctor-card">
+            <span class="availability-badge on-leave">On Leave</span>
+            <div class="doctor-photo-row">
+              <div class="doctor-photo"><i class="fa-solid fa-user"></i></div>
+            </div>
+            <div class="doctor-name">Dr. Mahbub Rahman</div>
+            <div class="doctor-rating">★ 4.9 <span>(156 reviews)</span></div>
+            <div class="doctor-specialty">Orthopedics</div>
+            <div class="doctor-location"><i class="fa-solid fa-location-dot"></i> Dhaka</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUICK DEPARTMENTS -->
+      <section class="section">
+        <div class="section-title">
+          Browse by Specialty
+          <a href="departments.html" class="view-all">All Departments <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="dept-grid">
+          <a href="depts/cardiology.html" class="dept-card color-teal">
+            <div class="dept-card-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+            <div class="dept-card-name">Cardiology</div>
+            <div class="dept-card-desc">Heart & cardiovascular care</div>
+            <div class="dept-card-bottom">
+              <span class="dept-card-count">10 Doctors</span>
+              <span class="dept-card-link">View <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="depts/neurology.html" class="dept-card color-blue">
+            <div class="dept-card-icon"><i class="fa-solid fa-brain"></i></div>
+            <div class="dept-card-name">Neurology</div>
+            <div class="dept-card-desc">Brain & nervous system</div>
+            <div class="dept-card-bottom">
+              <span class="dept-card-count">10 Doctors</span>
+              <span class="dept-card-link">View <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="depts/pediatrics.html" class="dept-card color-pink">
+            <div class="dept-card-icon"><i class="fa-solid fa-baby"></i></div>
+            <div class="dept-card-name">Pediatrics</div>
+            <div class="dept-card-desc">Child healthcare specialists</div>
+            <div class="dept-card-bottom">
+              <span class="dept-card-count">10 Doctors</span>
+              <span class="dept-card-link">View <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="depts/dermatology.html" class="dept-card color-green">
+            <div class="dept-card-icon"><i class="fa-solid fa-hand-dots"></i></div>
+            <div class="dept-card-name">Dermatology</div>
+            <div class="dept-card-desc">Skin, hair & nail care</div>
+            <div class="dept-card-bottom">
+              <span class="dept-card-count">10 Doctors</span>
+              <span class="dept-card-link">View <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="depts/gastroenterology.html" class="dept-card color-purple">
+            <div class="dept-card-icon"><i class="fa-solid fa-pills"></i></div>
+            <div class="dept-card-name">Gastroenterology</div>
+            <div class="dept-card-desc">Digestive system care</div>
+            <div class="dept-card-bottom">
+              <span class="dept-card-count">10 Doctors</span>
+              <span class="dept-card-link">View <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="depts/ophthalmology.html" class="dept-card color-orange">
+            <div class="dept-card-icon"><i class="fa-solid fa-eye"></i></div>
+            <div class="dept-card-name">Ophthalmology</div>
+            <div class="dept-card-desc">Eye care & vision</div>
+            <div class="dept-card-bottom">
+              <span class="dept-card-count">10 Doctors</span>
+              <span class="dept-card-link">View <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">
+      <div class="logo-icon" style="background: none; color: var(--primary); font-size: 22px; width: auto; height: auto; margin-right: 4px;"><i class="fa-solid fa-heart-circle-plus"></i></div>
+      <span>DOCTOR FINDER PRO</span>
+    </div>
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="departments.html">Departments</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="footer-copyright">© 2026 Doctor Finder Pro · Built with HTML · CSS · JavaScript</div>
+  </footer>
+
+  <!-- SEARCH MODAL -->
+  <div class="modal-overlay" id="search-modal">
+    <div class="modal">
+      <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      <h3 class="modal-title"><i class="fa-solid fa-magnifying-glass" style="color: var(--primary);"></i> Find Doctor by Name</h3>
+      <input type="text" id="modal-search" placeholder="Type doctor's name...">
+      <div class="modal-results" id="modal-results">
+        <p style="color: var(--text-muted); font-size: 13px; text-align: center; padding: 20px 0;">Type a doctor's name to search across all departments.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/doctors.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/symptoms.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

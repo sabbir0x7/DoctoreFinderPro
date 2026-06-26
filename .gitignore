@@ -1,0 +1,10 @@
+.idea/
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.env
+.env
+build/
+dist/
+.dart_tool/

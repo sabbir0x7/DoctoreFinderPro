@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Departments — Doctor Finder Pro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/auth.js"></script>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon" style="background: none; color: var(--primary); font-size: 28px; width: auto; height: auto;"><i class="fa-solid fa-heart-circle-plus"></i></div>
+      <span>DOCTOR FINDER PRO</span>
+    </a>
+    <ul class="navbar-links">
+      <li><a href="index.html">Find Doctor</a></li>
+      <li><a href="departments.html" class="active">Departments</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="navbar-icons">
+      <button class="nav-icon" onclick="document.querySelector('.sidebar-btn[data-action=&quot;search-name&quot;]').click()"><i class="fa-solid fa-magnifying-glass"></i></button>
+      <button class="nav-icon"><i class="fa-solid fa-message"></i></button>
+      <button class="nav-icon"><i class="fa-solid fa-user"></i></button>
+      <button class="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-title">FIND & FILTER</div>
+      <button class="sidebar-btn" data-action="search-name"><i class="fa-solid fa-user-doctor"></i><span>Find by Name</span></button>
+      <a href="departments.html" class="sidebar-btn" data-action="specialty"><i class="fa-solid fa-stethoscope"></i><span>By Specialty</span></a>
+      <button class="sidebar-btn" data-action="location"><i class="fa-solid fa-location-dot"></i><span>By Location</span></button>
+      <button class="sidebar-btn" data-action="ratings"><i class="fa-solid fa-star"></i><span>By Ratings</span></button>
+      <a href="departments.html#filter=free" class="sidebar-btn" data-action="availability"><i class="fa-solid fa-calendar-check"></i><span>By Availability</span></a>
+      <div class="sidebar-decoration">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 8c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm0-4c-.55 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1zm-7 14c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm0-4c-.55 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1zm-4-3c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm0-4c-.55 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1zm11 6.5c-1.93 0-3.5-1.57-3.5-3.5S17.07 9.5 19 9.5s3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span>Departments</span>
+      </div>
+
+      <h1 class="page-title">All Medical Departments</h1>
+      <p class="page-subtitle">Select a specialty to browse available doctors</p>
+
+      <span class="pill-badge">
+        <i class="fa-solid fa-user-doctor"></i>
+        200+ Doctors · 20 Departments
+      </span>
+
+      <div class="dept-grid">
+
+        <a href="depts/general-medicine.html" class="dept-card color-green">
+          <div class="dept-card-icon"><i class="fa-solid fa-user-md"></i></div>
+          <div class="dept-card-name">General Medicine</div>
+          <div class="dept-card-desc">Primary care & internal medicine</div>
+          <div class="dept-card-bottom">
+            <span class="dept-card-count">10 Doctors</span>
+            <span class="dept-card-link">View <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="depts/cardiology.html" class="dept-card color-teal">
+          <div class="dept-card-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+          <div class="dept-card-name">Cardiology</div>
+          <div class="dept-card-desc">Heart & cardiovascular care</div>
+          <div class="dept-card-bottom">
+            <span class="dept-card-count">10 Doctors</span>
+            <span class="dept-card-link">View <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="depts/neurology.html" class="dept-card color-blue">
+          <div class="dept-card-icon"><i class="fa-solid fa-brain"></i></div>
+          <div class="dept-card-name">Neurology</div>
+          <div class="dept-card-desc">Brain & nervous system</div>
+          <div class="dept-card-bottom">
+            <span class="dept-card-count">10 Doctors</span>
+            <span class="dept-card-link">View <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="depts/orthopedics.html" class="dept-card color-orange">
+          <div class="dept-card-icon"><i class="fa-solid fa-bone"></i></div>
+          <div class="dept-card-name">Orthopedics</div>
+          <div class="dept-card-desc">Bone, joint & muscle care</div>
+          <div class="dept-card-bottom">
+            <span class="dept-card-count">10 Doctors</span>
+            <span class="dept-card-link">View <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="depts/pediatrics.html" class="dept-card color-pink">
+          <div class="dept-card-icon"><i class="fa-solid fa-baby"></i></div>
+          <div class="dept-card-name">Pediatrics</div>
+          <div class="dept-card-desc">Child healthcare specialists</div>
+          <div class="dept-card-bottom">
+            <span class="dept-card-count">10 Doctors</span>
+            <span class="dept-card-link">View <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="depts/gynecology.html" class="dept-card color-pink">
+          <div class="dept-card-icon"><i class="fa-solid fa-venus"></i></div>
+          <div class="dept-card-name">Gynecology</div>
+          <div class="dept-card-desc">Women's reproductive health</div>
+          <div class="dept-card-bottom">
+            <span class="dept-card-count">10 Doctors</span>
+            <span class="dept-card-link">View <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="depts/dermatology.html" class="dept-card color-green">
+          <div class="dept-card-icon"><i class="fa-solid fa-hand-dots"></i></div>
+          <div class="dept-card-name">Dermatology</div>
+          <div class="dept-card-desc">Skin, hair & nail care</div>
+          <div class="dept-card-bottom">
+            <span class="dept-card-count">10 Doctors</span>
+            <span class="dept-card-link">View <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="depts/ophthalmology.html" class="dept-card color-orange">
+          <div class="dept-card-icon"><i class="fa-solid fa-eye"></i></div>
+          <div class="dept-card-name">Ophthalmology</div>
+          <div class="dept-card-desc">Eye care & vision</div>
+          <div class="dept-card-bottom">
+            <span class="dept-card-count">10 Doctors</span>
+            <span class="dept-card-link">View <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="depts/ent.html" class="dept-card color-purple">
+          <div class="dept-card-icon"><i class="fa-solid fa-ear-listen"></i></div>
+          <div class="dept-card-name">ENT</div>
+          <div class="dept-card-desc">Ear, nose & throat</div>
+          <div class="dept-card-bottom">
+            <span class="dept-card-count">10 Doctors</span>
+            <span class="dept-card-link">View <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="depts/psychiatry.html" class="dept-card color-blue">
+          <div class="dept-card-icon"><i class="fa-solid fa-brain"></i></div>
+          <div class="dept-card-name">Psychiatry</div>
+          <div class="dept-card-desc">Mental health specialists</div>
+          <div class="dept-card-bottom">
+            <span class="dept-card-count">10 Doctors</span>
+            <span class="dept-card-link">View <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="depts/psychology.html" class="dept-card color-blue">
+          <div class="dept-card-icon"><i class="fa-solid fa-comments"></i></div>
+          <div class="dept-card-name">Psychology</div>
+          <div class="dept-card-desc">Therapy & counseling</div>
+          <div class="dept-card-bottom">
+            <span class="dept-card-count">10 Doctors</span>
+            <span class="dept-card-link">View <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="depts/sexology.html" class="dept-card color-pink">
+          <div class="dept-card-icon"><i class="fa-solid fa-ribbon"></i></div>
+          <div class="dept-card-name">Sexology</div>
+          <div class="dept-card-desc">Sexual & reproductive wellness</div>
+          <div class="dept-card-bottom">
+            <span class="dept-card-count">10 Doctors</span>
+            <span class="dept-card-link">View <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="depts/endocrinology.html" class="dept-card color-teal">
+          <div class="dept-card-icon"><i class="fa-solid fa-flask"></i></div>
+          <div class="dept-card-name">Endocrinology</div>
+          <div class="dept-card-desc">Hormones & diabetes</div>
+          <div class="dept-card-bottom">
+            <span class="dept-card-count">10 Doctors</span>
+            <span class="dept-card-link">View <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="depts/gastroenterology.html" class="dept-card color-purple">
+          <div class="dept-card-icon"><i class="fa-solid fa-pills"></i></div>
+          <div class="dept-card-name">Gastroenterology</div>
+          <div class="dept-card-desc">Digestive system care</div>
+          <div class="dept-card-bottom">
+            <span class="dept-card-count">10 Doctors</span>
+            <span class="dept-card-link">View <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="depts/oncology.html" class="dept-card color-purple">
+          <div class="dept-card-icon"><i class="fa-solid fa-microscope"></i></div>
+          <div class="dept-card-name">Oncology</div>
+          <div class="dept-card-desc">Cancer diagnosis & treatment</div>
+          <div class="dept-card-bottom">
+            <span class="dept-card-count">10 Doctors</span>
+            <span class="dept-card-link">View <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="depts/urology.html" class="dept-card color-blue">
+          <div class="dept-card-icon"><i class="fa-solid fa-vial"></i></div>
+          <div class="dept-card-name">Urology</div>
+          <div class="dept-card-desc">Urinary tract health</div>
+          <div class="dept-card-bottom">
+            <span class="dept-card-count">10 Doctors</span>
+            <span class="dept-card-link">View <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="depts/pulmonology.html" class="dept-card color-teal">
+          <div class="dept-card-icon"><i class="fa-solid fa-lungs"></i></div>
+          <div class="dept-card-name">Pulmonology</div>
+          <div class="dept-card-desc">Lung & respiratory care</div>
+          <div class="dept-card-bottom">
+            <span class="dept-card-count">10 Doctors</span>
+            <span class="dept-card-link">View <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="depts/nephrology.html" class="dept-card color-teal">
+          <div class="dept-card-icon"><i class="fa-solid fa-droplet"></i></div>
+          <div class="dept-card-name">Nephrology</div>
+          <div class="dept-card-desc">Kidney disease & dialysis</div>
+          <div class="dept-card-bottom">
+            <span class="dept-card-count">10 Doctors</span>
+            <span class="dept-card-link">View <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="depts/dental.html" class="dept-card color-green">
+          <div class="dept-card-icon"><i class="fa-solid fa-tooth"></i></div>
+          <div class="dept-card-name">Dental / Oral Health</div>
+          <div class="dept-card-desc">Teeth & oral hygiene</div>
+          <div class="dept-card-bottom">
+            <span class="dept-card-count">10 Doctors</span>
+            <span class="dept-card-link">View <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+
+        <a href="depts/emergency.html" class="dept-card color-orange">
+          <div class="dept-card-icon"><i class="fa-solid fa-truck-medical"></i></div>
+          <div class="dept-card-name">Emergency Medicine</div>
+          <div class="dept-card-desc">24/7 critical care & trauma</div>
+          <div class="dept-card-bottom">
+            <span class="dept-card-count">10 Doctors</span>
+            <span class="dept-card-link">View <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-logo">
+      <div class="logo-icon" style="background: none; color: var(--primary); font-size: 22px; width: auto; height: auto; margin-right: 4px;"><i class="fa-solid fa-heart-circle-plus"></i></div>
+      <span>DOCTOR FINDER PRO</span>
+    </div>
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="departments.html">Departments</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="footer-copyright">© 2026 Doctor Finder Pro · Built with HTML · CSS · JavaScript</div>
+  </footer>
+
+  <div class="modal-overlay" id="search-modal">
+    <div class="modal">
+      <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      <h3 class="modal-title"><i class="fa-solid fa-magnifying-glass" style="color: var(--primary);"></i> Find Doctor by Name</h3>
+      <input type="text" id="modal-search" placeholder="Type doctor's name...">
+      <div class="modal-results" id="modal-results">
+        <p style="color: var(--text-muted); font-size: 13px; text-align: center; padding: 20px 0;">Type a doctor's name to search across all departments.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/doctors.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
